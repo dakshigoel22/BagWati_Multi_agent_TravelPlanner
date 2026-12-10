@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "BagWati Architecture",
+    "output": "docs/diagrams/architecture.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "client", "type": "external", "label": "Client", "sublabel": "curl / future UI" },
+    { "id": "api", "type": "backend", "label": "FastAPI", "sublabel": "src/api · /plan /perceive" },
+    { "id": "planner", "type": "backend", "label": "Planner", "sublabel": "task decomposition" },
+    { "id": "destination", "type": "backend", "label": "Destination agent", "sublabel": "ReAct + Reflexion loop" },
+    { "id": "logistics", "type": "backend", "label": "Logistics agent", "sublabel": "budget + visa" },
+    { "id": "finish", "type": "backend", "label": "Finish", "sublabel": "final synthesis" },
+    { "id": "mcp", "type": "backend", "label": "MCP tool server", "sublabel": "3 tools · stdio or HTTP" },
+    { "id": "groq", "type": "cloud", "label": "Groq LLMs", "sublabel": "perception + reasoning" },
+    { "id": "web", "type": "external", "label": "DuckDuckGo", "sublabel": "web search" },
+    { "id": "fx", "type": "external", "label": "Frankfurter", "sublabel": "FX rates" },
+    { "id": "sqlite", "type": "database", "label": "SQLite", "sublabel": "thread checkpoints" },
+    { "id": "langsmith", "type": "cloud", "label": "LangSmith", "sublabel": "traces" }
+  ],
+  "connections": [
+    { "id": "c-api", "from": "client", "to": "api", "label": "HTTP", "variant": "emphasis" },
+    { "id": "api-planner", "from": "api", "to": "planner", "label": "graph.ainvoke", "variant": "emphasis" },
+    { "id": "planner-dest", "from": "planner", "to": "destination", "label": "plan", "variant": "emphasis" },
+    { "id": "dest-log", "from": "destination", "to": "logistics", "label": "research", "variant": "emphasis" },
+    { "id": "log-fin", "from": "logistics", "to": "finish", "label": "results", "variant": "emphasis" },
+    { "id": "planner-groq", "from": "planner", "to": "groq", "label": "structured plan" },
+    { "id": "dest-mcp", "from": "destination", "to": "mcp", "label": "search" },
+    { "id": "log-mcp", "from": "logistics", "to": "mcp", "label": "budget, visa" },
+    { "id": "mcp-web", "from": "mcp", "to": "web", "label": "query" },
+    { "id": "mcp-fx", "from": "mcp", "to": "fx", "label": "convert" },
+    { "id": "api-sqlite", "from": "api", "to": "sqlite", "label": "checkpoint", "variant": "dashed" },
+    { "id": "api-ls", "from": "api", "to": "langsmith", "label": "trace", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Pipeline", "items": ["Planner, destination, logistics, finish run in order", "Destination retries once via Reflexion if the evaluator fails it"] },
+    { "dot": "emerald", "title": "Tools", "items": ["Agents reach tools only through MCP", "Search, budget math and visa lookup"] },
+    { "dot": "orange", "title": "State", "items": ["SQLite keeps per-thread state", "Postgres long-term memory is optional"] }
+  ]
+}

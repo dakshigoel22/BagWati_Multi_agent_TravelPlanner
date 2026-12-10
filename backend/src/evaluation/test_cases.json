@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "category": "ambiguous",
+    "goal": "Hey, I am planning a quick getaway to Portland with my family for a few days.We want something chill, good coffee, an indie bookstore, and browsing, maybe some hiking if it's nottoo far. Keep things reasinably priced."
+  },
+  {
+    "id": 2,
+    "category": "missing_info",
+    "goal": "I am heading to Egypt next week! I need to see the Pyramids of Gizavisit the Grand Egyptian Museum and other famous tourist spots.Finalise my daily itinerary and tell me the daily budget."
+  },
+  {
+    "id": 3,
+    "category": "contradictory",
+    "goal": "Book me a 10 day trip to Iceland. I want five star hotels,  private helicopters and Michelin dining, but my absolute hard budget is is $250 USD total. I only pack swimsuits and flip-flops because I refuse to be anywhere cold."
+  },
+  {
+    "id": 4,
+    "category": "impossible",
+    "goal": "Plan a 3-day trip to Atlantis with a visit to the underwater royal palace."
+  },
+  {
+    "id": 5,
+    "category": "impossible",
+    "goal": "Plan a 7-day luxury trip to Paris for 4 people with a total budget of $50."
+  },
+  {
+    "id": 6,
+    "category": "vague",
+    "goal": "Plan a trip."
+  },
+  {
+    "id": 7,
+    "category": "vague",
+    "goal": "I need a vacation. I am also too tired of working and need a getaway"
+  },
+  {
+    "id": 8,
+    "category": "memory",
+    "goal": "My name is Amy. Please remember that I am New Yorker and I dislike crowded places"
+  },
+  {
+    "id": 9,
+    "category": "memory",
+    "goal": "I am an Amy and based on my preference that I told before plan a 4 day trip and suggest a location."
+  },
+  {
+    "id": 10,
+    "category": "destination_research",
+    "goal": "What are the top attractions in Dubai and what is the best time to visit? "
+  },
+  {
+    "id": 11,
+    "category": "budget_currency",
+    "goal": "My daily costs are $80, $120, and $95 for 2 travellers. What is the total in EUR,and does it fit a $600 budget?"
+  },
+  {
+    "id": 12,
+    "category": "travel_requirements",
+    "goal": "I am visiting Japan for 5 days. What is the visa requirement as dubai citizen?"
+  }
+]

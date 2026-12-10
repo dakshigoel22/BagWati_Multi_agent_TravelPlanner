@@ -1,0 +1,24 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic>=2
+python-dotenv
+langchain>=1.0
+langgraph
+langchain-groq
+langchain-google-genai
+langchain-mcp-adapters
+mcp>=1.9,<2
+langgraph-checkpoint-sqlite
+aiosqlite
+langsmith
+ddgs
+requests
+pillow
+pytest
+httpx
+# optional long-term memory (needs Postgres + pgvector, set PG_CONN):
+# langgraph-checkpoint-postgres
+# psycopg[binary,pool]
+# langchain-huggingface
+# sentence-transformers
